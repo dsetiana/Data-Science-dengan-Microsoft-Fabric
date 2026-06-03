@@ -1,0 +1,13 @@
+from pyspark.sql import Row
+ 
+Customer = Row("firstName", "lastName", "email", "loyaltyPoints")
+ 
+customer_1 = Customer('John', 'Smith', 'john.smith@contoso.com', 15)
+customer_2 = Customer('Anna', 'Miller', 'anna.miller@contoso.com', 65)
+customer_3 = Customer('Sam', 'Walters', 'sam@contoso.com', 6)
+customer_4 = Customer('Mark', 'Duffy', 'mark@contoso.com', 78)
+ 
+customers = [customer_1, customer_2, customer_3, customer_4]
+df = spark.createDataFrame(customers)
+ 
+df.write.parquet("<path>/customers")
